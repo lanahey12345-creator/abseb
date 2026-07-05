@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Panel Guru — Absensi</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="toast-wrap"></div>
+
+<!-- ===== GERBANG LOGIN ADMIN ===== -->
+<div class="lock-wrap" id="lockScreen">
+  <div class="card lock-card">
+    <div class="logo" style="margin:0 auto 14px;">🔒</div>
+    <div id="lockTitle" style="font-weight:800; font-size:17px; margin-bottom:4px;">Panel Guru</div>
+    <p style="color:var(--muted); font-size:12.5px; margin-bottom:18px;" id="lockSub">Masukkan password admin untuk melanjutkan</p>
+
+    <div id="setupArea" style="display:none;">
+      <div class="input-group" style="text-align:left;">
+        <label class="input-label">Buat Password Admin Baru</label>
+        <input class="input" id="setupPass" type="password" placeholder="Minimal 4 karakter" />
+      </div>
+      <div class="input-group" style="text-align:left;">
+        <label class="input-label">Ulangi Password</label>
+        <input class="input" id="setupPass2" type="password" placeholder="Ulangi password" />
+      </div>
+      <button class="btn btn-primary btn-block" onclick="doSetupPassword()">Simpan Password & Masuk</button>
+    </div>
+
+    <div id="loginArea" style="display:none;">
+      <div class="input-group" style="text-align:left;">
+        <label class="input-label">Password Admin</label>
+        <input class="input" id="loginPass" type="password" placeholder="Password" onkeydown="if(event.key==='Enter')doAdminLogin()" />
+      </div>
+      <button class="btn btn-primary btn-block" onclick="doAdminLogin()">Masuk Panel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PANEL ADMIN ===== -->
+<div class="wrap wide" id="adminPanel" style="display:none;">
+  <div class="admin-header">
+    <div class="header" style="text-align:left; margin-bottom:0;">
+      <h1 style="margin-bottom:2px;">Panel Guru — Absensi</h1>
+      <p>Kelola dan pantau kehadiran siswa</p>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="btn btn-ghost btn-sm" onclick="exportCSV()">⬇ Export CSV</button>
+      <button class="btn btn-ghost btn-sm" onclick="openSettings()">⚙ Pengaturan</button>
+      <button class="btn btn-danger btn-sm" onclick="doLogoutAdmin()">Keluar</button>
+    </div>
+  </div>
+
+  <div class="stat-grid" id="statGrid"></div>
+
+  <div class="card" style="margin-bottom:18px;">
+    <div class="filters">
+      <input class="input" id="filterTanggal" type="date" onchange="renderTable()" />
+      <select id="filterKelas" onchange="renderTable()"><option value="">Semua Kelas</option></select>
+      <select id="filterStatus" onchange="renderTable()">
+        <option value="">Semua Status</option>
+        <option value="Hadir">Hadir</option>
+        <option value="Izin">Izin</option>
+        <option value="Sakit">Sakit</option>
+        <option value="Alpa">Alpa</option>
+      </select>
+      <input class="input" id="filterNama" placeholder="Cari nama..." oninput="renderTable()" />
+      <button class="btn btn-ghost btn-sm" onclick="clearFilters()">Reset Filter</button>
+    </div>
+  </div>
+
+  <div class="card table-wrap">
+    <table id="recordTable"></table>
+  </div>
+
+  <div style="height:20px;"></div>
+  <button class="btn btn-danger" onclick="confirmClearAll()">Hapus Semua Data Absen</button>
+
+  <!-- ===== MODAL PENGATURAN ===== -->
+  <div id="settingsModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:200; align-items:center; justify-content:center;">
+    <div class="card" style="width:min(420px,92vw); max-height:85vh; overflow-y:auto;">
+      <div style="font-weight:800; font-size:16px; margin-bottom:14px;">⚙ Pengaturan</div>
+
+      <div class="input-group">
+        <label class="input-label">Nama Sekolah</label>
+        <input class="input" id="setSchoolName" />
+      </div>
+      <div class="input-group">
+        <label class="input-label">Daftar Kelas (pisahkan koma)</label>
+        <textarea id="setKelasList" placeholder="7A, 7B, 8A, 8B"></textarea>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="saveGeneralSettings()">Simpan Pengaturan</button>
+
+      <div style="height:18px; border-top:1px solid var(--border); margin-top:18px;"></div>
+      <div style="font-weight:700; font-size:13.5px; margin:14px 0 10px;">Ganti Password Admin</div>
+      <div class="input-group">
+        <label class="input-label">Password Lama</label>
+        <input class="input" id="oldPass" type="password" />
+      </div>
+      <div class="input-group">
+        <label class="input-label">Password Baru</label>
+        <input class="input" id="newPass" type="password" />
+      </div>
+      <button class="btn btn-ghost btn-block" onclick="doChangePassword()">Ganti Password</button>
+
+      <div style="height:10px;"></div>
+      <button class="btn btn-ghost btn-block" onclick="closeSettings()">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<script src="core.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

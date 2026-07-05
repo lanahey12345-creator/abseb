@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>Absensi Siswa</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="toast-wrap"></div>
+
+<div class="wrap">
+  <div class="header">
+    <div class="logo">A</div>
+    <h1 id="schoolName">Absensi Siswa</h1>
+    <p>Isi formulir di bawah untuk mencatat kehadiranmu hari ini</p>
+  </div>
+
+  <div class="card" id="formCard">
+    <div class="input-group">
+      <label class="input-label">Nama Lengkap</label>
+      <input class="input" id="fNama" placeholder="Tulis nama lengkap kamu" />
+    </div>
+
+    <div class="row-2">
+      <div class="input-group">
+        <label class="input-label">Kelas</label>
+        <select id="fKelas"></select>
+      </div>
+      <div class="input-group">
+        <label class="input-label">No. Absen</label>
+        <input class="input" id="fNoAbsen" type="number" min="1" placeholder="cth: 12" />
+      </div>
+    </div>
+
+    <div class="input-group">
+      <label class="input-label">Status Kehadiran</label>
+      <div class="status-options" id="statusOptions">
+        <div class="status-opt" data-s="Hadir" onclick="selectStatus('Hadir')">Hadir</div>
+        <div class="status-opt" data-s="Izin" onclick="selectStatus('Izin')">Izin</div>
+        <div class="status-opt" data-s="Sakit" onclick="selectStatus('Sakit')">Sakit</div>
+        <div class="status-opt" data-s="Alpa" onclick="selectStatus('Alpa')">Alpa</div>
+      </div>
+    </div>
+
+    <div class="input-group">
+      <label class="input-label">Jam Hadir</label>
+      <input class="input" id="fJam" type="time" />
+      <span class="time-fill-btn" onclick="fillNow()">⏱ Isi jam sekarang otomatis</span>
+    </div>
+
+    <div class="input-group">
+      <label class="input-label">Keterangan (opsional)</label>
+      <textarea id="fKet" placeholder="cth: izin acara keluarga, surat dokter, dll"></textarea>
+    </div>
+
+    <button class="btn btn-primary btn-block" onclick="submitAbsen()">Kirim Absen</button>
+  </div>
+
+  <div class="card" id="successCard" style="display:none;">
+    <div class="success-box">
+      <div class="success-icon">✅</div>
+      <div style="font-weight:800; font-size:16px; margin-bottom:6px;">Absen Berhasil Dikirim!</div>
+      <div style="color:var(--muted); font-size:13px;" id="successDetail"></div>
+      <div style="height:16px;"></div>
+      <button class="btn btn-ghost btn-block" onclick="resetForm()">Isi Absen Lain</button>
+    </div>
+  </div>
+
+  <div class="footnote">Data absensi tersimpan otomatis dan hanya dapat dilihat oleh guru/admin.</div>
+</div>
+
+<script src="core.js"></script>
+<script src="student.js"></script>
+</body>
+</html>
